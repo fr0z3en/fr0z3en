@@ -51,9 +51,8 @@ function header() {
     const a = i / N, b = (i + 0.08) / N, c = (i + 0.88) / N, d = (i + 1) / N;
     const kt = i === 0 ? `0;${(0.08 / N).toFixed(3)};${(0.88 / N).toFixed(3)};${(1 / N).toFixed(3)};1` : `0;${a.toFixed(3)};${b.toFixed(3)};${c.toFixed(3)};${d.toFixed(3)};1`;
     const vals = i === 0 ? '1;1;1;0;0' : '0;0;1;1;0;0';
-    return `<text x="500" y="244" text-anchor="middle" font-size="25" font-weight="600" fill="#e8edf5" opacity="${i === 0 ? 1 : 0}"><animate attributeName="opacity" values="${vals}" keyTimes="${kt}" dur="${D}s" repeatCount="indefinite"/>${esc(t)}</text>`;
+    return `<text x="500" y="256" text-anchor="middle" font-size="25" font-weight="600" fill="#e8edf5" opacity="${i === 0 ? 1 : 0}"><animate attributeName="opacity" values="${vals}" keyTimes="${kt}" dur="${D}s" repeatCount="indefinite"/>${esc(t)}</text>`;
   }).join('');
-  const moon = 'M14 2C8 2 3 6.5 3 12.5S8 22 13.5 22c3.5 0 6.5-1.8 8-4.5-1.2.5-2.5.8-3.8.8-4.8 0-8.200-3.500-8.200-8.100C9.500 6.600 11.200 3.600 14 2z';
   const body = `
 <rect width="${W}" height="${H}" rx="30" fill="url(#bg)"/>
 <g clip-path="url(#clip)">
@@ -62,10 +61,9 @@ function header() {
   <circle cx="560" cy="-30" r="170" fill="url(#g3)"><animateTransform attributeName="transform" type="translate" values="0 0;-40 30;0 0" dur="12s" repeatCount="indefinite"/></circle>
   ${stars}${glyphs}
 </g>
-<g transform="translate(466 38) scale(1.9)" fill="#e8edf5" filter="url(#glow)"><path d="${moon}" fill-rule="evenodd"/></g>
-<text x="500" y="152" text-anchor="middle" font-size="86" font-weight="800" fill="url(#name)" filter="url(#glow)" letter-spacing="-1">fr0z3en</text>
-<rect x="418" y="168" width="164" height="30" rx="15" fill="#ffffff" fill-opacity=".08" stroke="#ffffff" stroke-opacity=".22"/>
-<text x="500" y="188" text-anchor="middle" font-size="13" font-weight="800" fill="#e8edf5" letter-spacing="3.5">РАЗРАБОТЧИК</text>
+<text x="500" y="166" text-anchor="middle" font-size="86" font-weight="800" fill="url(#name)" filter="url(#glow)" letter-spacing="-1">fr0z3en</text>
+<rect x="418" y="184" width="164" height="30" rx="15" fill="#ffffff" fill-opacity=".08" stroke="#ffffff" stroke-opacity=".22"/>
+<text x="500" y="204" text-anchor="middle" font-size="13" font-weight="800" fill="#e8edf5" letter-spacing="3.5">РАЗРАБОТЧИК</text>
 ${sub}
 <rect x=".75" y=".75" width="${W - 1.5}" height="${H - 1.5}" rx="29.5" fill="none" stroke="url(#edge)" stroke-width="1.5"/>
 <rect x="150" y="274" width="700" height="3" rx="1.5" fill="url(#acc)" opacity=".85"><animate attributeName="opacity" values=".35;.95;.35" dur="5s" repeatCount="indefinite"/></rect>`;
@@ -76,7 +74,7 @@ ${sub}
 <radialGradient id="g3"><stop offset="0" stop-color="#cbd5e1" stop-opacity=".34"/><stop offset="1" stop-color="#cbd5e1" stop-opacity="0"/></radialGradient>
 <linearGradient id="name" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#e2e8f0"/><stop offset="1" stop-color="#cbd5e1"/></linearGradient>
 <filter id="glow" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="7" result="b"/><feColorMatrix in="b" values="0.7 0 0 0 0.3  0 0.5 0 0 0.2  0 0 1 0 0.6  0 0 0 0.55 0"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
-  fs.writeFileSync(path.join(OUT, 'header-steel.svg'), svg(W, H, body, defs));
+  fs.writeFileSync(path.join(OUT, 'header-v2.svg'), svg(W, H, body, defs));
 }
 
 // ---------- стек ----------

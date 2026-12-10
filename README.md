@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/header-steel.svg" width="100%" alt="fr0z3en — разработчик" />
+  <img src="assets/header-v2.svg" width="100%" alt="fr0z3en — разработчик" />
 </div>
 
 ## 👾 Чем занимаюсь
