@@ -14,7 +14,7 @@
 ## 🧰 Стек
 
 <div align="center">
-  <img src="assets/stack-steel.svg" width="100%" alt="Стек: JavaScript, TypeScript, Python, C#, PHP, HTML, CSS, Sass, Node.js, Svelte, Express, discord.js, webpack, .NET, MySQL, SQLite, Caddy, Linux, Ubuntu, Git, GitHub, GitHub Actions, Bash" />
+  <img src="assets/stack-v2.svg" width="100%" alt="Стек: JavaScript, TypeScript, Python, C#, PHP, MySQL, SQLite, Node.js, Express, .NET, Svelte, Sass, webpack, Linux, Ubuntu, Caddy, GitHub Actions, Git" />
 </div>
 
 ## 📊 В цифрах

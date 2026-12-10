@@ -88,43 +88,36 @@ const lighten = (hex) => { // тёмные логотипы делаем све�
   return `#${mix(r)}${mix(g)}${mix(b)}`;
 };
 const mark = (text, bg, fg = '#fff') => ({ mark: text, bg, fg });
-const CATS = [
-  ['Языки', [
-    ['JavaScript', mark('JS', '#F7DF1E', '#111')], ['TypeScript', mark('TS', '#3178C6')], ['Python', icon('Python')], ['C#', mark('C#', '#9B4F96')],
-    ['PHP', icon('Php')], ['HTML5', icon('Html5')], ['CSS3', mark('CSS', '#1572B6')], ['Sass', icon('Sass')]]],
-  ['Фреймворки', [
-    ['Node.js', icon('Nodedotjs')], ['Svelte', icon('Svelte')], ['Express', icon('Express')], ['discord.js', icon('Discord')], ['webpack', icon('Webpack')], ['.NET', icon('Dotnet')]]],
-  ['Данные и серверы', [
-    ['MySQL', icon('Mysql')], ['SQLite', icon('Sqlite')], ['Caddy', icon('Caddy')], ['Linux', icon('Linux')], ['Ubuntu', icon('Ubuntu')]]],
-  ['Инструменты', [
-    ['Git', icon('Git')], ['GitHub', icon('Github')], ['GitHub Actions', icon('Githubactions')], ['Bash', icon('Gnubash')]]],
-  ['Интересы', [
-    ['GTA V моддинг', { dot: '#94a3b8' }], ['RAGE:MP', { dot: '#e2e8f0' }], ['Автоматизация', { dot: '#7dd3fc' }], ['Self-hosting', { dot: '#cbd5e1' }]]],
+// группы: [заголовок, где применено, размер (1 или 2 колонки), [[подпись, иконка], ...]]
+const GROUPS = [
+  ['Языки', 'Основные инструменты в разработке', 2, [['JavaScript', mark('JS', '#F7DF1E', '#111')], ['TypeScript', mark('TS', '#3178C6')], ['Python', icon('Python')], ['C#', mark('C#', '#9B4F96')], ['PHP', icon('Php')]]],
+  ['Данные', 'Хранение данных и бэкапы', 1, [['MySQL', icon('Mysql')], ['SQLite', icon('Sqlite')]]],
+  ['Backend', 'API, боты, игровые серверы', 1, [['Node.js', icon('Nodedotjs')], ['Express', icon('Express')], ['.NET', icon('Dotnet')]]],
+  ['Frontend', 'Интерфейсы и сборка', 1, [['Svelte', icon('Svelte')], ['Sass', icon('Sass')], ['webpack', icon('Webpack')]]],
+  ['Инфраструктура', 'VPS, деплой, бэкапы, CI', 1, [['Linux', icon('Linux')], ['Ubuntu', icon('Ubuntu')], ['Caddy', icon('Caddy')], ['Actions', icon('Githubactions')], ['Git', icon('Git')]]],
 ];
 function stack() {
-  const W = 1000, X0 = 40, LABEL = 230, MAXX = W - 36, CH = 40, GAP = 10, ROWGAP = 12;
-  let y = 30, out = '';
-  CATS.forEach(([title, items], ci) => {
-    out += `<text x="${X0}" y="${y + 25}" font-size="13" font-weight="800" fill="#8b95a7" letter-spacing="1.6">${esc(title.toUpperCase())}</text>`;
-    let x = LABEL, rowY = y;
+  const W = 1000, GAP = 16, COL = (W - 2 * GAP) / 3, CH = 168;
+  // раскладка: ряд 1 = Языки (2 колонки) + Данные; ряд 2 = Backend, Frontend, Инфраструктура
+  const place = [[0, 0, 2], [0, 2, 1], [1, 0, 1], [1, 1, 1], [1, 2, 1]];
+  let out = '';
+  GROUPS.forEach(([title, desc, , items], gi) => {
+    const [row, col, span] = place[gi], w = COL * span + GAP * (span - 1), x0 = col * (COL + GAP), y0 = row * (CH + GAP);
+    out += `<g transform="translate(${x0} ${y0})"><rect width="${w}" height="${CH}" rx="22" fill="url(#bg)"/><rect x=".75" y=".75" width="${w - 1.5}" height="${CH - 1.5}" rx="21.250" fill="none" stroke="url(#edge)" stroke-width="1.500"/>
+<rect x="24" y="26" width="22" height="3" rx="1.500" fill="url(#acc)"/>
+<text x="24" y="52" font-size="14" font-weight="800" fill="#fff" letter-spacing="1.200">${esc(title.toUpperCase())}</text>
+<text x="24" y="72" font-size="12.500" font-weight="600" fill="#8b95a7">${esc(desc)}</text>`;
+    const itemW = Math.min(76, (w - 40) / items.length);
     items.forEach(([name, ic], i) => {
-      const hasIcon = !!ic, w = Math.ceil((hasIcon ? 52 : 40) + textW(name, 15, 700));
-      if (x + w > MAXX) { x = LABEL; rowY += CH + ROWGAP; }
-      let glyph = '';
-      if (ic?.path) glyph = `<g transform="translate(${x + 14} ${rowY + 10}) scale(.833)" fill="${lighten(ic.color)}"><path d="${ic.path}"/></g>`;
-      else if (ic?.mark) glyph = `<rect x="${x + 12}" y="${rowY + 9}" width="22" height="22" rx="5" fill="${ic.bg}"/><text x="${x + 23}" y="${rowY + 24.500}" text-anchor="middle" font-size="${ic.mark.length > 2 ? 8.5 : 11}" font-weight="800" fill="${ic.fg}">${esc(ic.mark)}</text>`;
-      else if (ic?.dot) glyph = `<circle cx="${x + 20}" cy="${rowY + 20}" r="5" fill="${ic.dot}"><animate attributeName="opacity" values="1;.35;1" dur="${(2.5 + i * 0.6).toFixed(1)}s" repeatCount="indefinite"/></circle>`;
-      out += `<g><rect x="${x}" y="${rowY}" width="${w}" height="${CH}" rx="20" fill="#ffffff" fill-opacity=".055" stroke="#ffffff" stroke-opacity=".14"/>${glyph}<text x="${x + (hasIcon ? 42 : 32)}" y="${rowY + 25.500}" font-size="15" font-weight="700" fill="#f3f0fb">${esc(name)}</text></g>`;
-      x += w + GAP;
+      const cx = 24 + itemW * i + itemW / 2, top = 94;
+      if (ic?.path) out += `<g transform="translate(${cx - 16} ${top}) scale(1.333)" fill="${lighten(ic.color)}"><path d="${ic.path}"/></g>`;
+      else if (ic?.mark) out += `<rect x="${cx - 16}" y="${top}" width="32" height="32" rx="8" fill="${ic.bg}"/><text x="${cx}" y="${top + 21.500}" text-anchor="middle" font-size="${ic.mark.length > 2 ? 11 : 14}" font-weight="800" fill="${ic.fg}">${esc(ic.mark)}</text>`;
+      out += `<text x="${cx}" y="${top + 52}" text-anchor="middle" font-size="12" font-weight="700" fill="#e8edf5">${esc(name)}</text>`;
     });
-    y = rowY + CH + (ci < CATS.length - 1 ? 22 : 0);
-    if (ci < CATS.length - 1) out += `<rect x="${X0}" y="${y - 11}" width="${W - X0 * 2}" height="1" fill="#ffffff" fill-opacity=".07"/>`;
+    out += '</g>';
   });
-  const H = y + 30;
-  const body = `<rect width="${W}" height="${H}" rx="26" fill="url(#bg)"/>
-<rect x=".75" y=".75" width="${W - 1.5}" height="${H - 1.5}" rx="25.500" fill="none" stroke="url(#edge)" stroke-width="1.500"/>
-${out}`;
-  fs.writeFileSync(path.join(OUT, 'stack-steel.svg'), svg(W, H, body, panelDefs));
+  const H = 2 * CH + GAP;
+  fs.writeFileSync(path.join(OUT, 'stack-v2.svg'), svg(W, H, out, panelDefs));
 }
 
 // ---------- статистика ----------
