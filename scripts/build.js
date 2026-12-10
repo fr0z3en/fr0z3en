@@ -27,9 +27,9 @@ const rnd = (i, k) => Math.abs(Math.sin((i + 1) * k) * 43758.5453) % 1; // де�
 // ширина текста: кириллица и заглавные шире
 const textW = (s, size, weight = 600) => [...s].reduce((w, c) => w + size * (/[А-Яа-яЁё]/.test(c) ? 0.62 : /[A-Z0-9#]/.test(c) ? 0.66 : /[ilI.,:;|]/.test(c) ? 0.3 : 0.56), 0) * (weight >= 700 ? 1.04 : 1);
 
-const GRAD = '<stop offset="0" stop-color="#a78bfa"/><stop offset=".5" stop-color="#f472b6"/><stop offset="1" stop-color="#38bdf8"/>';
+const GRAD = '<stop offset="0" stop-color="#5b8def"/><stop offset=".5" stop-color="#94a3b8"/><stop offset="1" stop-color="#cbd5e1"/>';
 const panelDefs = `
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#241552"/><stop offset=".55" stop-color="#120e2b"/><stop offset="1" stop-color="#0b0918"/></linearGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c2230"/><stop offset=".55" stop-color="#10141c"/><stop offset="1" stop-color="#0a0c12"/></linearGradient>
 <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".28"/><stop offset="1" stop-color="#ffffff" stop-opacity=".06"/></linearGradient>
 <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0">${GRAD}</linearGradient>`;
 
@@ -43,7 +43,7 @@ function header() {
   }).join('');
   const glyphs = ['{ }', '</>', '#', ';', '=>', '[ ]', '0x1F', '&&'].map((g, i) => {
     const x = 60 + i * 120 + rnd(i, 3.1) * 40, y = 60 + rnd(i, 5.3) * 200, d = 9 + rnd(i, 2.2) * 8;
-    return `<text x="${x.toFixed(0)}" y="${y.toFixed(0)}" font-size="${(18 + rnd(i, 6.6) * 14).toFixed(0)}" font-weight="700" fill="#c4b5fd" opacity=".16">${esc(g)}<animateTransform attributeName="transform" type="translate" values="0 0;0 -16;0 0" dur="${d.toFixed(1)}s" repeatCount="indefinite"/></text>`;
+    return `<text x="${x.toFixed(0)}" y="${y.toFixed(0)}" font-size="${(18 + rnd(i, 6.6) * 14).toFixed(0)}" font-weight="700" fill="#cbd5e1" opacity=".1">${esc(g)}<animateTransform attributeName="transform" type="translate" values="0 0;0 -16;0 0" dur="${d.toFixed(1)}s" repeatCount="indefinite"/></text>`;
   }).join('');
   const lines = ['JavaScript · TypeScript · Python · C#', 'Веб · десктоп · бэкенд · боты', 'Сам хостю, сам бэкаплю, сам чиню'];
   const N = lines.length, D = N * 4; // 4 секунды на фразу
@@ -51,7 +51,7 @@ function header() {
     const a = i / N, b = (i + 0.08) / N, c = (i + 0.88) / N, d = (i + 1) / N;
     const kt = i === 0 ? `0;${(0.08 / N).toFixed(3)};${(0.88 / N).toFixed(3)};${(1 / N).toFixed(3)};1` : `0;${a.toFixed(3)};${b.toFixed(3)};${c.toFixed(3)};${d.toFixed(3)};1`;
     const vals = i === 0 ? '1;1;1;0;0' : '0;0;1;1;0;0';
-    return `<text x="500" y="244" text-anchor="middle" font-size="25" font-weight="600" fill="#e9e3ff" opacity="${i === 0 ? 1 : 0}"><animate attributeName="opacity" values="${vals}" keyTimes="${kt}" dur="${D}s" repeatCount="indefinite"/>${esc(t)}</text>`;
+    return `<text x="500" y="244" text-anchor="middle" font-size="25" font-weight="600" fill="#e8edf5" opacity="${i === 0 ? 1 : 0}"><animate attributeName="opacity" values="${vals}" keyTimes="${kt}" dur="${D}s" repeatCount="indefinite"/>${esc(t)}</text>`;
   }).join('');
   const moon = 'M14 2C8 2 3 6.5 3 12.5S8 22 13.5 22c3.5 0 6.5-1.8 8-4.5-1.2.5-2.5.8-3.8.8-4.8 0-8.200-3.500-8.200-8.100C9.500 6.600 11.200 3.600 14 2z';
   const body = `
@@ -62,21 +62,21 @@ function header() {
   <circle cx="560" cy="-30" r="170" fill="url(#g3)"><animateTransform attributeName="transform" type="translate" values="0 0;-40 30;0 0" dur="12s" repeatCount="indefinite"/></circle>
   ${stars}${glyphs}
 </g>
-<g transform="translate(466 38) scale(1.9)" fill="#e9e3ff" filter="url(#glow)"><path d="${moon}" fill-rule="evenodd"/></g>
+<g transform="translate(466 38) scale(1.9)" fill="#e8edf5" filter="url(#glow)"><path d="${moon}" fill-rule="evenodd"/></g>
 <text x="500" y="152" text-anchor="middle" font-size="86" font-weight="800" fill="url(#name)" filter="url(#glow)" letter-spacing="-1">fr0z3en</text>
 <rect x="418" y="168" width="164" height="30" rx="15" fill="#ffffff" fill-opacity=".08" stroke="#ffffff" stroke-opacity=".22"/>
-<text x="500" y="188" text-anchor="middle" font-size="13" font-weight="800" fill="#e9e3ff" letter-spacing="3.5">РАЗРАБОТЧИК</text>
+<text x="500" y="188" text-anchor="middle" font-size="13" font-weight="800" fill="#e8edf5" letter-spacing="3.5">РАЗРАБОТЧИК</text>
 ${sub}
 <rect x=".75" y=".75" width="${W - 1.5}" height="${H - 1.5}" rx="29.5" fill="none" stroke="url(#edge)" stroke-width="1.5"/>
 <rect x="150" y="274" width="700" height="3" rx="1.5" fill="url(#acc)" opacity=".85"><animate attributeName="opacity" values=".35;.95;.35" dur="5s" repeatCount="indefinite"/></rect>`;
   const defs = `${panelDefs}
 <clipPath id="clip"><rect width="${W}" height="${H}" rx="30"/></clipPath>
-<radialGradient id="g1"><stop offset="0" stop-color="#7c4dff" stop-opacity=".5"/><stop offset="1" stop-color="#7c4dff" stop-opacity="0"/></radialGradient>
-<radialGradient id="g2"><stop offset="0" stop-color="#e0489f" stop-opacity=".42"/><stop offset="1" stop-color="#e0489f" stop-opacity="0"/></radialGradient>
-<radialGradient id="g3"><stop offset="0" stop-color="#38bdf8" stop-opacity=".34"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
-<linearGradient id="name" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#e0cffc"/><stop offset="1" stop-color="#c4b5fd"/></linearGradient>
+<radialGradient id="g1"><stop offset="0" stop-color="#4b6cb7" stop-opacity=".5"/><stop offset="1" stop-color="#4b6cb7" stop-opacity="0"/></radialGradient>
+<radialGradient id="g2"><stop offset="0" stop-color="#64748b" stop-opacity=".42"/><stop offset="1" stop-color="#64748b" stop-opacity="0"/></radialGradient>
+<radialGradient id="g3"><stop offset="0" stop-color="#cbd5e1" stop-opacity=".34"/><stop offset="1" stop-color="#cbd5e1" stop-opacity="0"/></radialGradient>
+<linearGradient id="name" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#e2e8f0"/><stop offset="1" stop-color="#cbd5e1"/></linearGradient>
 <filter id="glow" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="7" result="b"/><feColorMatrix in="b" values="0.7 0 0 0 0.3  0 0.5 0 0 0.2  0 0 1 0 0.6  0 0 0 0.55 0"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
-  fs.writeFileSync(path.join(OUT, 'header.svg'), svg(W, H, body, defs));
+  fs.writeFileSync(path.join(OUT, 'header-steel.svg'), svg(W, H, body, defs));
 }
 
 // ---------- стек ----------
@@ -101,13 +101,13 @@ const CATS = [
   ['Инструменты', [
     ['Git', icon('Git')], ['GitHub', icon('Github')], ['GitHub Actions', icon('Githubactions')], ['Bash', icon('Gnubash')]]],
   ['Интересы', [
-    ['GTA V моддинг', { dot: '#f472b6' }], ['RAGE:MP', { dot: '#fb7185' }], ['Автоматизация', { dot: '#34d399' }], ['Self-hosting', { dot: '#38bdf8' }]]],
+    ['GTA V моддинг', { dot: '#94a3b8' }], ['RAGE:MP', { dot: '#e2e8f0' }], ['Автоматизация', { dot: '#7dd3fc' }], ['Self-hosting', { dot: '#cbd5e1' }]]],
 ];
 function stack() {
   const W = 1000, X0 = 40, LABEL = 230, MAXX = W - 36, CH = 40, GAP = 10, ROWGAP = 12;
   let y = 30, out = '';
   CATS.forEach(([title, items], ci) => {
-    out += `<text x="${X0}" y="${y + 25}" font-size="13" font-weight="800" fill="#a79fc9" letter-spacing="1.6">${esc(title.toUpperCase())}</text>`;
+    out += `<text x="${X0}" y="${y + 25}" font-size="13" font-weight="800" fill="#8b95a7" letter-spacing="1.6">${esc(title.toUpperCase())}</text>`;
     let x = LABEL, rowY = y;
     items.forEach(([name, ic], i) => {
       const hasIcon = !!ic, w = Math.ceil((hasIcon ? 52 : 40) + textW(name, 15, 700));
@@ -126,7 +126,7 @@ function stack() {
   const body = `<rect width="${W}" height="${H}" rx="26" fill="url(#bg)"/>
 <rect x=".75" y=".75" width="${W - 1.5}" height="${H - 1.5}" rx="25.500" fill="none" stroke="url(#edge)" stroke-width="1.500"/>
 ${out}`;
-  fs.writeFileSync(path.join(OUT, 'stack.svg'), svg(W, H, body, panelDefs));
+  fs.writeFileSync(path.join(OUT, 'stack-steel.svg'), svg(W, H, body, panelDefs));
 }
 
 // ---------- статистика ----------
@@ -135,10 +135,10 @@ function statsCard() {
   const years = Math.floor((Date.now() - new Date(stats.createdAt)) / (365.25 * 864e5));
   const plural = (n) => (n % 10 === 1 && n % 100 !== 11 ? 'год' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'года' : 'лет');
   const tiles = [
-    [stats.repositories.totalCount, 'репозиториев', '#a78bfa'],
-    [c.contributionCalendar.totalContributions, 'вкладов за год', '#f472b6'],
-    [c.totalCommitContributions, 'коммитов за год', '#38bdf8'],
-    [`${years} ${plural(years)}`, 'на GitHub', '#34d399'],
+    [stats.repositories.totalCount, 'репозиториев', '#5b8def'],
+    [c.contributionCalendar.totalContributions, 'вкладов за год', '#94a3b8'],
+    [c.totalCommitContributions, 'коммитов за год', '#cbd5e1'],
+    [`${years} ${plural(years)}`, 'на GitHub', '#7dd3fc'],
   ];
   const tw = (W - 80 - 3 * 16) / 4;
   const out = tiles.map(([v, label, col], i) => {
@@ -146,11 +146,11 @@ function statsCard() {
     return `<g><rect x="${x}" y="30" width="${tw}" height="90" rx="20" fill="#ffffff" fill-opacity=".055" stroke="#ffffff" stroke-opacity=".13"/>
 <rect x="${x + 22}" y="52" width="26" height="4" rx="2" fill="${col}"><animate attributeName="width" values="14;38;14" dur="${(4 + i).toFixed(0)}s" repeatCount="indefinite"/></rect>
 <text x="${x + 22}" y="93" font-size="38" font-weight="800" fill="#fff">${esc(v)}</text>
-<text x="${x + 22}" y="112" font-size="13" font-weight="700" fill="#a79fc9" letter-spacing=".4">${esc(label)}</text></g>`;
+<text x="${x + 22}" y="112" font-size="13" font-weight="700" fill="#8b95a7" letter-spacing=".4">${esc(label)}</text></g>`;
   }).join('');
   const body = `<rect width="${W}" height="${H}" rx="26" fill="url(#bg)"/>
 <rect x=".75" y=".75" width="${W - 1.5}" height="${H - 1.5}" rx="25.500" fill="none" stroke="url(#edge)" stroke-width="1.500"/>${out}`;
-  fs.writeFileSync(path.join(OUT, 'stats.svg'), svg(W, H, body, panelDefs));
+  fs.writeFileSync(path.join(OUT, 'stats-steel.svg'), svg(W, H, body, panelDefs));
 }
 
 // ---------- карточки проектов ----------
@@ -168,7 +168,7 @@ function project(file, { title, kicker, text, tags, accent, glyph }) {
 <g transform="translate(40 40) scale(1)" fill="#fff">${glyph}</g>
 <text x="28" y="104" font-size="12" font-weight="800" fill="${accent}" letter-spacing="1.800">${esc(kicker.toUpperCase())}</text>
 <text x="28" y="134" font-size="25" font-weight="800" fill="#fff">${esc(title)}</text>
-${lines.map((l, i) => `<text x="28" y="${160 + i * 19}" font-size="13.500" font-weight="600" fill="#bdb6dd">${esc(l)}</text>`).join('')}
+${lines.map((l, i) => `<text x="28" y="${160 + i * 19}" font-size="13.500" font-weight="600" fill="#a8b1c2">${esc(l)}</text>`).join('')}
 ${chips}`;
   fs.writeFileSync(path.join(OUT, file), svg(W, H, body, `${panelDefs}<clipPath id="cardclip"><rect width="${W}" height="${H}" rx="24"/></clipPath>`));
 }
@@ -178,9 +178,9 @@ const g = {
   lock: '<path d="M6 11V8a6 6 0 0112 0v3M5 11h14v9H5z" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round"/><circle cx="12" cy="15.500" r="1.600" fill="#fff"/>',
 };
 function projects() {
-  project('project-lumen.svg', { title: 'Lumen', kicker: 'Windows · Linux', text: 'Discord и YouTube без VPN. Одна кнопка, 24 стратегии, диагностика и трей. Интерфейс на русском и английском.', tags: ['zapret', 'desktop', 'RU / EN'], accent: '#a78bfa', glyph: g.lumen });
-  project('project-atelier.svg', { title: 'Atelier', kicker: 'GTA V · RAGE:MP', text: 'Менеджер DLC-паков: 3D-просмотр одежды и автомобилей, каталог, сборка паков для серверов.', tags: ['3D', 'GTA V', 'desktop'], accent: '#f472b6', glyph: g.atelier });
-  project('project-private.svg', { title: 'Закрытые проекты', kicker: 'Бэкенд · игры · боты', text: 'Серверная часть, веб-интерфейсы, игровые сервера, Discord-боты и инструменты автоматизации.', tags: ['C#', 'Svelte', 'Node.js'], accent: '#38bdf8', glyph: g.lock });
+  project('project-lumen-steel.svg', { title: 'Lumen', kicker: 'Windows · Linux', text: 'Discord и YouTube без VPN. Одна кнопка, 24 стратегии, диагностика и трей. Интерфейс на русском и английском.', tags: ['zapret', 'desktop', 'RU / EN'], accent: '#5b8def', glyph: g.lumen });
+  project('project-atelier-steel.svg', { title: 'Atelier', kicker: 'GTA V · RAGE:MP', text: 'Менеджер DLC-паков: 3D-просмотр одежды и автомобилей, каталог, сборка паков для серверов.', tags: ['3D', 'GTA V', 'desktop'], accent: '#94a3b8', glyph: g.atelier });
+  project('project-private-steel.svg', { title: 'Закрытые проекты', kicker: 'Бэкенд · игры · боты', text: 'Серверная часть, веб-интерфейсы, игровые сервера, Discord-боты и инструменты автоматизации.', tags: ['C#', 'Svelte', 'Node.js'], accent: '#cbd5e1', glyph: g.lock });
 }
 
 // ---------- подвал ----------
@@ -190,9 +190,9 @@ function footer() {
   const body = `<path d="${wave(50, 20)}" fill="url(#f1)"><animate attributeName="d" dur="9s" repeatCount="indefinite" values="${wave(50, 20)};${wave(40, 62)};${wave(50, 20)}"/></path>
 <path d="${wave(68, 40)}" fill="url(#f2)"><animate attributeName="d" dur="12s" repeatCount="indefinite" values="${wave(68, 40)};${wave(58, 80)};${wave(68, 40)}"/></path>
 <text x="500" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff" fill-opacity=".7" letter-spacing="2">FR0Z3EN</text>`;
-  const defs = `<linearGradient id="f1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c4dff" stop-opacity=".6"/><stop offset="1" stop-color="#e0489f" stop-opacity=".6"/></linearGradient>
-<linearGradient id="f2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38bdf8" stop-opacity=".45"/><stop offset="1" stop-color="#7c4dff" stop-opacity=".55"/></linearGradient>`;
-  fs.writeFileSync(path.join(OUT, 'footer.svg'), svg(W, H, body, defs));
+  const defs = `<linearGradient id="f1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#334155" stop-opacity=".7"/><stop offset="1" stop-color="#64748b" stop-opacity=".6"/></linearGradient>
+<linearGradient id="f2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cbd5e1" stop-opacity=".45"/><stop offset="1" stop-color="#4b6cb7" stop-opacity=".55"/></linearGradient>`;
+  fs.writeFileSync(path.join(OUT, 'footer-steel.svg'), svg(W, H, body, defs));
 }
 
 header(); stack(); statsCard(); projects(); footer();
