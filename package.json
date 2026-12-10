@@ -1,0 +1,7 @@
+{
+  "name": "profile-assets",
+  "private": true,
+  "description": "Генератор SVG для профиля: node scripts/build.js",
+  "scripts": { "build": "node scripts/build.js" },
+  "devDependencies": { "simple-icons": "^16.0.0" }
+}
