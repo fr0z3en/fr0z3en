@@ -1,21 +1,22 @@
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&height=180&color=gradient&customColorList=12,20,24&section=header&text=fr0z3en&fontSize=68&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Discord-%D1%80%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%87%D0%B8%D0%BA%20%C2%B7%20Node.js%20%C2%B7%20JavaScript%20%C2%B7%20TypeScript&descSize=17&descAlignY=62" alt="header" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&height=180&color=gradient&customColorList=12,20,24&section=header&text=fr0z3en&fontSize=68&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=%D0%A0%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%87%D0%B8%D0%BA%20%C2%B7%20JavaScript%20%C2%B7%20TypeScript%20%C2%B7%20Python&descSize=17&descAlignY=62" alt="header" />
 </div>
 
-<h1 align="center">🌙 fr0z3en / Discord-разработчик</h1>
+<h1 align="center">🌙 fr0z3en / разработчик</h1>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1400&color=C084FC&center=true&vCenter=true&width=640&height=40&lines=%D0%9F%D0%B8%D1%88%D1%83+Discord-%D0%B1%D0%BE%D1%82%D0%BE%D0%B2+%D0%BD%D0%B0+Node.js;%D0%AD%D0%BA%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D0%BA%D0%B0+%C2%B7+%D0%BC%D0%BE%D0%B4%D0%B5%D1%80%D0%B0%D1%86%D0%B8%D1%8F+%C2%B7+%D0%B8%D0%B2%D0%B5%D0%BD%D1%82%D1%8B;%D0%A0%D0%B8%D1%81%D1%83%D1%8E+%D0%BA%D0%B0%D1%80%D1%82%D0%BE%D1%87%D0%BA%D0%B8+%D0%B8+%D0%BF%D1%80%D0%BE%D1%84%D0%B8%D0%BB%D0%B8+%D0%BD%D0%B0+canvas;%D0%A1%D0%B0%D0%BC+%D1%85%D0%BE%D1%81%D1%82%D1%8E+%D0%B8+%D0%B1%D1%8D%D0%BA%D0%B0%D0%BF%D0%BB%D1%8E+%D1%81%D0%B2%D0%BE%D0%B8+%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B" alt="typing" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1400&color=C084FC&center=true&vCenter=true&width=640&height=40&lines=%D0%A0%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%87%D0%B8%D0%BA;JavaScript+%C2%B7+TypeScript+%C2%B7+Python;%D0%A1%D0%B0%D0%B9%D1%82%D1%8B%2C+%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%2C+%D0%B1%D0%BE%D1%82%D1%8B%2C+%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F;%D0%9B%D1%8E%D0%B1%D0%BB%D1%8E+%D0%B4%D0%BE%D0%B2%D0%BE%D0%B4%D0%B8%D1%82%D1%8C+%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B+%D0%B4%D0%BE+%D0%BA%D0%BE%D0%BD%D1%86%D0%B0" alt="typing" />
 </p>
 
 ###
 
 ## 👾 Чем занимаюсь
 
-- 🤖 Делаю Discord-ботов: **экономика**, **модерация**, **ивенты** и мини-игры
-- 🎨 Рисую карточки профилей, баланса и анимированные гифки на **canvas**
-- 🗄️ Храню данные в **SQLite**, настраиваю бэкапы и веб-панели управления
-- 🛠️ Поднимаю всё на собственном **Linux VPS**: systemd, GitHub Actions, автодеплой
+- 💻 Разработка на **JavaScript / TypeScript** и **Python**
+- 🌐 Сайты и веб-интерфейсы
+- 🪟 Приложения и утилиты для Windows
+- 🤖 Боты и автоматизация, в том числе Discord
+- 🛠️ Своё окружение: **Linux VPS**, systemd, GitHub Actions, бэкапы
 
 ###
 
