@@ -1,6 +1,8 @@
 <div align="center">
-  <img src="assets/header-v2.svg" width="100%" alt="fr0z3en — разработчик" />
+  <img src="assets/header-v3.svg" width="100%" alt="fr0z3en — Middle Developer" />
 </div>
+
+<p align="center"><b>Middle JavaScript / TypeScript разработчик.</b><br/>Довожу проекты от идеи до релиза и дальше до эксплуатации.</p>
 
 ## 👾 Чем занимаюсь
 
@@ -17,10 +19,16 @@
   <img src="assets/stack-v3.svg" width="100%" alt="Стек: JavaScript, TypeScript, Python, C#, C++, React, Next.js, Vue, Svelte, Node.js, Express, .NET, PostgreSQL, MySQL, SQLite, Redis, Docker, nginx, Linux, Git" />
 </div>
 
+## 🧪 Опыт
+
+<div align="center">
+  <img src="assets/experience-v1.svg" width="100%" alt="Доведено до релиза и production: Lumen, Atelier, три Discord-сервиса. Инженерная практика: автотесты, бэкапы, безопасность, эксплуатация, релизы" />
+</div>
+
 ## 📊 В цифрах
 
 <div align="center">
-  <img src="assets/stats-steel.svg" width="100%" alt="24 репозитория, 64 вклада за год, 52 коммита за год, 5 лет на GitHub" />
+  <img src="assets/stats-v2.svg" width="100%" alt="24 репозитория, 7 публичных релизов, 3 сервиса в production, 5 лет на GitHub" />
 </div>
 
 ## 🚀 Проекты

@@ -62,8 +62,8 @@ function header() {
   ${stars}${glyphs}
 </g>
 <text x="500" y="166" text-anchor="middle" font-size="86" font-weight="800" fill="url(#name)" filter="url(#glow)" letter-spacing="-1">fr0z3en</text>
-<rect x="418" y="184" width="164" height="30" rx="15" fill="#ffffff" fill-opacity=".08" stroke="#ffffff" stroke-opacity=".22"/>
-<text x="500" y="204" text-anchor="middle" font-size="13" font-weight="800" fill="#e8edf5" letter-spacing="3.5">РАЗРАБОТЧИК</text>
+<rect x="378" y="184" width="244" height="30" rx="15" fill="#ffffff" fill-opacity=".08" stroke="#ffffff" stroke-opacity=".22"/>
+<text x="500" y="204" text-anchor="middle" font-size="13" font-weight="800" fill="#e8edf5" letter-spacing="3.5">MIDDLE DEVELOPER</text>
 ${sub}
 <rect x=".75" y=".75" width="${W - 1.5}" height="${H - 1.5}" rx="29.5" fill="none" stroke="url(#edge)" stroke-width="1.5"/>
 <rect x="150" y="274" width="700" height="3" rx="1.5" fill="url(#acc)" opacity=".85"><animate attributeName="opacity" values=".35;.95;.35" dur="5s" repeatCount="indefinite"/></rect>`;
@@ -74,7 +74,7 @@ ${sub}
 <radialGradient id="g3"><stop offset="0" stop-color="#cbd5e1" stop-opacity=".34"/><stop offset="1" stop-color="#cbd5e1" stop-opacity="0"/></radialGradient>
 <linearGradient id="name" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#e2e8f0"/><stop offset="1" stop-color="#cbd5e1"/></linearGradient>
 <filter id="glow" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="7" result="b"/><feColorMatrix in="b" values="0.7 0 0 0 0.3  0 0.5 0 0 0.2  0 0 1 0 0.6  0 0 0 0.55 0"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
-  fs.writeFileSync(path.join(OUT, 'header-v2.svg'), svg(W, H, body, defs));
+  fs.writeFileSync(path.join(OUT, 'header-v3.svg'), svg(W, H, body, defs));
 }
 
 // ---------- стек ----------
@@ -126,8 +126,8 @@ function statsCard() {
   const plural = (n) => (n % 10 === 1 && n % 100 !== 11 ? 'год' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'года' : 'лет');
   const tiles = [
     [stats.repositories.totalCount, 'репозиториев', '#5b8def'],
-    [c.contributionCalendar.totalContributions, 'вкладов за год', '#94a3b8'],
-    [c.totalCommitContributions, 'коммитов за год', '#cbd5e1'],
+    [7, 'публичных релизов', '#94a3b8'],
+    [3, 'сервиса в production', '#cbd5e1'],
     [`${years} ${plural(years)}`, 'на GitHub', '#7dd3fc'],
   ];
   const tw = (W - 80 - 3 * 16) / 4;
@@ -140,7 +140,54 @@ function statsCard() {
   }).join('');
   const body = `<rect width="${W}" height="${H}" rx="26" fill="url(#bg)"/>
 <rect x=".75" y=".75" width="${W - 1.5}" height="${H - 1.5}" rx="25.500" fill="none" stroke="url(#edge)" stroke-width="1.500"/>${out}`;
-  fs.writeFileSync(path.join(OUT, 'stats-steel.svg'), svg(W, H, body, panelDefs));
+  fs.writeFileSync(path.join(OUT, 'stats-v2.svg'), svg(W, H, body, panelDefs));
+}
+
+
+// ---------- опыт ----------
+function wrap(text, size, maxW, weight = 600) {
+  const lines = []; let cur = '';
+  for (const w of text.split(' ')) { if (cur && textW(cur + ' ' + w, size, weight) > maxW) { lines.push(cur); cur = w; } else cur = cur ? cur + ' ' + w : w; }
+  if (cur) lines.push(cur);
+  return lines;
+}
+function experience() {
+  const W = 1000, H = 440, LW = 604, RX = 620, RW = W - RX;
+  const shipped = [
+    ['Lumen', 'Десктоп · Windows и Linux · open source', '4 релиза (v1.0 → v1.1.2), установщик, документация на русском и английском, политика безопасности.', '#5b8def'],
+    ['Atelier', 'Десктоп · GTA V · RAGE:MP', '3 релиза (v1.0 → v1.2) с заметками к версиям. Каждая сборка проверяется: архив читается обратно, файлы сверяются с исходными.', '#94a3b8'],
+    ['Discord-боты', 'Экономика · модерация · ивенты', 'Три сервиса работают круглосуточно на своём VPS: автоперезапуск, ежедневные бэкапы баз, панель управления по HTTPS.', '#cbd5e1'],
+  ];
+  const practice = [
+    'Автотесты в каждом из трёх сервисов, все проходят',
+    'Бэкапы: ежедневно, с выгрузкой в отдельное приватное хранилище',
+    'Секреты вне репозитория, пароли через scrypt, защита от перебора, строгий CSP',
+    'Сервисы под systemd, отдельный пользователь, минимальные права',
+    'Версионирование релизов, заметки к версиям, документация',
+  ];
+  let out = '';
+  // левая панель
+  out += `<rect width="${LW}" height="${H}" rx="24" fill="url(#bg)"/><rect x=".75" y=".75" width="${LW - 1.5}" height="${H - 1.5}" rx="23.250" fill="none" stroke="url(#edge)" stroke-width="1.500"/>
+<rect x="32" y="30" width="22" height="3" rx="1.500" fill="url(#acc)"/><text x="32" y="58" font-size="15" font-weight="800" fill="#fff" letter-spacing="1.400">ДОВЕДЕНО ДО РЕЛИЗА И PRODUCTION</text>`;
+  shipped.forEach(([name, tag, desc, col], i) => {
+    const y = 84 + i * 112, lines = wrap(desc, 13.500, LW - 96);
+    out += `<rect x="32" y="${y + 4}" width="4" height="86" rx="2" fill="${col}"/>
+<text x="52" y="${y + 22}" font-size="20" font-weight="800" fill="#fff">${esc(name)}</text>
+<text x="${52 + textW(name, 20, 800) + 12}" y="${y + 21}" font-size="12.500" font-weight="700" fill="${col}">${esc(tag)}</text>
+${lines.map((l, k) => `<text x="52" y="${y + 46 + k * 19}" font-size="13.500" font-weight="600" fill="#a8b1c2">${esc(l)}</text>`).join('')}`;
+  });
+  // правая панель
+  out += `<g transform="translate(${RX} 0)"><rect width="${RW}" height="${H}" rx="24" fill="url(#bg)"/><rect x=".75" y=".75" width="${RW - 1.5}" height="${H - 1.5}" rx="23.250" fill="none" stroke="url(#edge)" stroke-width="1.500"/>
+<rect x="28" y="30" width="22" height="3" rx="1.500" fill="url(#acc)"/><text x="28" y="58" font-size="15" font-weight="800" fill="#fff" letter-spacing="1.400">ИНЖЕНЕРНАЯ ПРАКТИКА</text>`;
+  let y = 88;
+  practice.forEach((t) => {
+    const lines = wrap(t, 13.500, RW - 92);
+    out += `<circle cx="42" cy="${y + 6}" r="10" fill="#5b8def" fill-opacity=".18" stroke="#5b8def" stroke-opacity=".6"/><path d="M37.500 ${y + 6.500}l3.200 3.200 5.800-6.500" fill="none" stroke="#e8edf5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+${lines.map((l, k) => `<text x="64" y="${y + 11 + k * 19}" font-size="13.500" font-weight="600" fill="#e8edf5">${esc(l)}</text>`).join('')}`;
+    y += Math.max(1, lines.length) * 19 + 28;
+  });
+  out += '</g>';
+  fs.writeFileSync(path.join(OUT, 'experience-v1.svg'), svg(W, H, out, panelDefs));
 }
 
 // ---------- карточки проектов ----------
@@ -185,5 +232,5 @@ function footer() {
   fs.writeFileSync(path.join(OUT, 'footer-steel.svg'), svg(W, H, body, defs));
 }
 
-header(); stack(); statsCard(); projects(); footer();
+header(); stack(); experience(); statsCard(); projects(); footer();
 for (const f of fs.readdirSync(OUT)) console.log(f.padEnd(22), Math.round(fs.statSync(path.join(OUT, f)).size / 1024) + ' КБ');
