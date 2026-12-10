@@ -25,13 +25,11 @@
 
 ## 🚀 Проекты
 
-<table align="center">
-  <tr>
-    <td width="33%"><a href="https://github.com/fr0z3en/Lumen"><img src="assets/project-lumen.svg" width="100%" alt="Lumen" /></a></td>
-    <td width="33%"><a href="https://github.com/fr0z3en/atelier"><img src="assets/project-atelier.svg" width="100%" alt="Atelier" /></a></td>
-    <td width="33%"><img src="assets/project-private.svg" width="100%" alt="Закрытые проекты" /></td>
-  </tr>
-</table>
+<p align="center">
+  <a href="https://github.com/fr0z3en/Lumen"><img src="assets/project-lumen.svg" width="32%" alt="Lumen" /></a>
+  <a href="https://github.com/fr0z3en/atelier"><img src="assets/project-atelier.svg" width="32%" alt="Atelier" /></a>
+  <img src="assets/project-private.svg" width="32%" alt="Закрытые проекты" />
+</p>
 
 ## 🐍 Змейка ест мои коммиты
 

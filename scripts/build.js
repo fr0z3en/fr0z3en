@@ -105,7 +105,7 @@ const CATS = [
 ];
 function stack() {
   const W = 1000, X0 = 40, LABEL = 230, MAXX = W - 36, CH = 40, GAP = 10, ROWGAP = 12;
-  let y = 64, out = '';
+  let y = 30, out = '';
   CATS.forEach(([title, items], ci) => {
     out += `<text x="${X0}" y="${y + 25}" font-size="13" font-weight="800" fill="#a79fc9" letter-spacing="1.6">${esc(title.toUpperCase())}</text>`;
     let x = LABEL, rowY = y;
@@ -122,11 +122,9 @@ function stack() {
     y = rowY + CH + (ci < CATS.length - 1 ? 22 : 0);
     if (ci < CATS.length - 1) out += `<rect x="${X0}" y="${y - 11}" width="${W - X0 * 2}" height="1" fill="#ffffff" fill-opacity=".07"/>`;
   });
-  const H = y + 40;
+  const H = y + 30;
   const body = `<rect width="${W}" height="${H}" rx="26" fill="url(#bg)"/>
 <rect x=".75" y=".75" width="${W - 1.5}" height="${H - 1.5}" rx="25.500" fill="none" stroke="url(#edge)" stroke-width="1.500"/>
-<text x="${X0}" y="40" font-size="20" font-weight="800" fill="#fff">Стек</text>
-<rect x="${X0}" y="48" width="44" height="3" rx="1.500" fill="url(#acc)"/>
 ${out}`;
   fs.writeFileSync(path.join(OUT, 'stack.svg'), svg(W, H, body, panelDefs));
 }
