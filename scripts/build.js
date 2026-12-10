@@ -88,36 +88,35 @@ const lighten = (hex) => { // тёмные логотипы делаем све�
   return `#${mix(r)}${mix(g)}${mix(b)}`;
 };
 const mark = (text, bg, fg = '#fff') => ({ mark: text, bg, fg });
-// группы: [заголовок, где применено, размер (1 или 2 колонки), [[подпись, иконка], ...]]
+// группы: [заголовок, где применено, ряд, колонка, ширина в колонках, [[подпись, иконка], ...]]
 const GROUPS = [
-  ['Языки', 'Основные инструменты в разработке', 2, [['JavaScript', mark('JS', '#F7DF1E', '#111')], ['TypeScript', mark('TS', '#3178C6')], ['Python', icon('Python')], ['C#', mark('C#', '#9B4F96')], ['PHP', icon('Php')]]],
-  ['Данные', 'Хранение данных и бэкапы', 1, [['MySQL', icon('Mysql')], ['SQLite', icon('Sqlite')]]],
-  ['Backend', 'API, боты, игровые серверы', 1, [['Node.js', icon('Nodedotjs')], ['Express', icon('Express')], ['.NET', icon('Dotnet')]]],
-  ['Frontend', 'Интерфейсы и сборка', 1, [['Svelte', icon('Svelte')], ['Sass', icon('Sass')], ['webpack', icon('Webpack')]]],
-  ['Инфраструктура', 'VPS, деплой, бэкапы, CI', 1, [['Linux', icon('Linux')], ['Ubuntu', icon('Ubuntu')], ['Caddy', icon('Caddy')], ['Actions', icon('Githubactions')], ['Git', icon('Git')]]],
+  ['Языки', 'Основные инструменты в разработке', 0, 0, 2, [['JavaScript', mark('JS', '#F7DF1E', '#111')], ['TypeScript', mark('TS', '#3178C6')], ['Python', icon('Python')], ['C#', mark('C#', '#9B4F96')], ['C++', icon('Cplusplus')]]],
+  ['Данные', 'Хранение данных, кэш, бэкапы', 0, 2, 1, [['PostgreSQL', icon('Postgresql')], ['MySQL', icon('Mysql')], ['SQLite', icon('Sqlite')], ['Redis', icon('Redis')]]],
+  ['Frontend', 'Интерфейсы, SPA и сборка', 1, 0, 2, [['React', icon('React')], ['Next.js', icon('Nextdotjs')], ['Vue', icon('Vuedotjs')], ['Svelte', icon('Svelte')], ['Sass', icon('Sass')], ['webpack', icon('Webpack')], ['HTML5', icon('Html5')], ['CSS3', mark('CSS', '#1572B6')]]],
+  ['Backend', 'API, боты, игровые серверы', 1, 2, 1, [['Node.js', icon('Nodedotjs')], ['Express', icon('Express')], ['.NET', icon('Dotnet')]]],
+  ['Инфраструктура', 'VPS, контейнеры, деплой, бэкапы, CI', 2, 0, 2, [['Linux', icon('Linux')], ['Ubuntu', icon('Ubuntu')], ['Docker', icon('Docker')], ['nginx', icon('Nginx')], ['Caddy', icon('Caddy')], ['Actions', icon('Githubactions')], ['Git', icon('Git')], ['Bash', icon('Gnubash')], ['PowerShell', mark('PS', '#2671BE')]]],
+  ['Инструменты', 'Редакторы и IDE', 2, 2, 1, [['VS Code', mark('< >', '#007ACC')], ['Visual Studio', mark('VS', '#7E57C2')], ['Rider', icon('Rider')]]],
 ];
 function stack() {
   const W = 1000, GAP = 16, COL = (W - 2 * GAP) / 3, CH = 168;
-  // раскладка: ряд 1 = Языки (2 колонки) + Данные; ряд 2 = Backend, Frontend, Инфраструктура
-  const place = [[0, 0, 2], [0, 2, 1], [1, 0, 1], [1, 1, 1], [1, 2, 1]];
   let out = '';
-  GROUPS.forEach(([title, desc, , items], gi) => {
-    const [row, col, span] = place[gi], w = COL * span + GAP * (span - 1), x0 = col * (COL + GAP), y0 = row * (CH + GAP);
+  GROUPS.forEach(([title, desc, row, col, span, items]) => {
+    const w = COL * span + GAP * (span - 1), x0 = col * (COL + GAP), y0 = row * (CH + GAP);
     out += `<g transform="translate(${x0} ${y0})"><rect width="${w}" height="${CH}" rx="22" fill="url(#bg)"/><rect x=".75" y=".75" width="${w - 1.5}" height="${CH - 1.5}" rx="21.250" fill="none" stroke="url(#edge)" stroke-width="1.500"/>
 <rect x="24" y="26" width="22" height="3" rx="1.500" fill="url(#acc)"/>
 <text x="24" y="52" font-size="14" font-weight="800" fill="#fff" letter-spacing="1.200">${esc(title.toUpperCase())}</text>
 <text x="24" y="72" font-size="12.500" font-weight="600" fill="#8b95a7">${esc(desc)}</text>`;
-    const itemW = Math.min(76, (w - 40) / items.length);
+    const itemW = Math.min(78, (w - 40) / items.length);
     items.forEach(([name, ic], i) => {
       const cx = 24 + itemW * i + itemW / 2, top = 94;
       if (ic?.path) out += `<g transform="translate(${cx - 16} ${top}) scale(1.333)" fill="${lighten(ic.color)}"><path d="${ic.path}"/></g>`;
       else if (ic?.mark) out += `<rect x="${cx - 16}" y="${top}" width="32" height="32" rx="8" fill="${ic.bg}"/><text x="${cx}" y="${top + 21.500}" text-anchor="middle" font-size="${ic.mark.length > 2 ? 11 : 14}" font-weight="800" fill="${ic.fg}">${esc(ic.mark)}</text>`;
-      out += `<text x="${cx}" y="${top + 52}" text-anchor="middle" font-size="12" font-weight="700" fill="#e8edf5">${esc(name)}</text>`;
+      out += `<text x="${cx}" y="${top + 52}" text-anchor="middle" font-size="${itemW < 60 ? 11 : 12}" font-weight="700" fill="#e8edf5">${esc(name)}</text>`;
     });
     out += '</g>';
   });
-  const H = 2 * CH + GAP;
-  fs.writeFileSync(path.join(OUT, 'stack-v2.svg'), svg(W, H, out, panelDefs));
+  const H = 3 * CH + 2 * GAP;
+  fs.writeFileSync(path.join(OUT, 'stack-v3.svg'), svg(W, H, out, panelDefs));
 }
 
 // ---------- статистика ----------
