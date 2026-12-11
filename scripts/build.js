@@ -126,7 +126,7 @@ function statsCard() {
   const plural = (n) => (n % 10 === 1 && n % 100 !== 11 ? 'год' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'года' : 'лет');
   const tiles = [
     [stats.repositories.totalCount, 'репозиториев', '#5b8def'],
-    [7, 'публичных релизов', '#94a3b8'],
+    [8, 'публичных релизов', '#94a3b8'],
     [3, 'сервиса в production', '#cbd5e1'],
     [`${years} ${plural(years)}`, 'на GitHub', '#7dd3fc'],
   ];
@@ -212,10 +212,12 @@ ${chips}`;
 const g = {
   lumen: '<path d="M12 2l2.4 5.600L20 9l-4.200 3.800L17 19l-5-3-5 3 1.200-6.200L4 9l5.600-1.400z" fill="#fff"/>',
   atelier: '<path d="M4 20l5-5m0 0l8-8 3 3-8 8H9zM14 5l3 3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  mic: '<path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z" fill="#fff"/>',
   box: '<path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>',
   lock: '<path d="M6 11V8a6 6 0 0112 0v3M5 11h14v9H5z" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round"/><circle cx="12" cy="15.500" r="1.600" fill="#fff"/>',
 };
 function projects() {
+  project('project-resona.svg', { title: 'Resona', kicker: 'Windows · open source', text: 'Голосовой чейнджер на ИИ. Любые голоса RVC (.pth, .onnx, .zip), без Python. Для Discord и OBS.', tags: ['Electron', 'RVC', 'alpha'], accent: '#a78bfa', glyph: g.mic });
   project('project-rpf7.svg', { title: 'rpf7-ts', kicker: 'TypeScript · open source', text: 'Чтение и запись нешифрованных RPF7-архивов (dlc.rpf для GTA V и RAGE:MP). Без зависимостей, атомарная запись, тесты и CI.', tags: ['TypeScript', 'RAGE:MP', 'MIT'], accent: '#7dd3fc', glyph: g.box });
   project('project-lumen-steel.svg', { title: 'Lumen', kicker: 'Windows · Linux', text: 'Discord и YouTube без VPN. Одна кнопка, 24 стратегии, диагностика и трей. Интерфейс на русском и английском.', tags: ['zapret', 'desktop', 'RU / EN'], accent: '#5b8def', glyph: g.lumen });
   project('project-atelier-steel.svg', { title: 'Atelier', kicker: 'GTA V · RAGE:MP', text: 'Менеджер DLC-паков: 3D-просмотр одежды и автомобилей, каталог, сборка паков для серверов.', tags: ['3D', 'GTA V', 'desktop'], accent: '#94a3b8', glyph: g.atelier });

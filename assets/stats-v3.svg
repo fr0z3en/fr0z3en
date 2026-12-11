@@ -9,10 +9,10 @@ text{font-family:M,'Segoe UI',Ubuntu,Arial,sans-serif}</style>
 <rect width="1000" height="150" rx="26" fill="url(#bg)"/>
 <rect x=".75" y=".75" width="998.5" height="148.5" rx="25.500" fill="none" stroke="url(#edge)" stroke-width="1.500"/><g><rect x="40" y="30" width="218" height="90" rx="20" fill="#ffffff" fill-opacity=".055" stroke="#ffffff" stroke-opacity=".13"/>
 <rect x="62" y="52" width="26" height="4" rx="2" fill="#5b8def"><animate attributeName="width" values="14;38;14" dur="4s" repeatCount="indefinite"/></rect>
-<text x="62" y="93" font-size="38" font-weight="800" fill="#fff">25</text>
+<text x="62" y="93" font-size="38" font-weight="800" fill="#fff">26</text>
 <text x="62" y="112" font-size="13" font-weight="700" fill="#8b95a7" letter-spacing=".4">репозиториев</text></g><g><rect x="274" y="30" width="218" height="90" rx="20" fill="#ffffff" fill-opacity=".055" stroke="#ffffff" stroke-opacity=".13"/>
 <rect x="296" y="52" width="26" height="4" rx="2" fill="#94a3b8"><animate attributeName="width" values="14;38;14" dur="5s" repeatCount="indefinite"/></rect>
-<text x="296" y="93" font-size="38" font-weight="800" fill="#fff">7</text>
+<text x="296" y="93" font-size="38" font-weight="800" fill="#fff">8</text>
 <text x="296" y="112" font-size="13" font-weight="700" fill="#8b95a7" letter-spacing=".4">публичных релизов</text></g><g><rect x="508" y="30" width="218" height="90" rx="20" fill="#ffffff" fill-opacity=".055" stroke="#ffffff" stroke-opacity=".13"/>
 <rect x="530" y="52" width="26" height="4" rx="2" fill="#cbd5e1"><animate attributeName="width" values="14;38;14" dur="6s" repeatCount="indefinite"/></rect>
 <text x="530" y="93" font-size="38" font-weight="800" fill="#fff">3</text>

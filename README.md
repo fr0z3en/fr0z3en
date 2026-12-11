@@ -12,6 +12,7 @@
 - 🎮 Инструменты и серверы для **GTA V / RAGE:MP**
 - 🤖 Боты и автоматизация, в том числе для **Discord**
 - 📦 Открытый код: библиотека **rpf7-ts** для работы с архивами RAGE:MP
+- 🎙️ Голосовой чейнджер на ИИ **Resona**: любые голоса RVC, без Python, установщик в один клик
 - 🛠️ Собственный **Linux VPS**: деплой, бэкапы, GitHub Actions
 
 ## 🧰 Стек
@@ -35,6 +36,7 @@
 ## 🚀 Проекты
 
 <p align="center">
+  <a href="https://github.com/fr0z3en/resona-ai-voicechanger"><img src="assets/project-resona.svg" width="48%" alt="Resona" /></a>
   <a href="https://github.com/fr0z3en/rpf7-ts"><img src="assets/project-rpf7.svg" width="48%" alt="rpf7-ts" /></a>
   <a href="https://github.com/fr0z3en/Lumen"><img src="assets/project-lumen-steel.svg" width="48%" alt="Lumen" /></a>
   <a href="https://github.com/fr0z3en/atelier"><img src="assets/project-atelier-steel.svg" width="48%" alt="Atelier" /></a>
