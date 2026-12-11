@@ -11,6 +11,7 @@
 - 🪟 Приложения для Windows и Linux
 - 🎮 Инструменты и серверы для **GTA V / RAGE:MP**
 - 🤖 Боты и автоматизация, в том числе для **Discord**
+- 📦 Открытый код: библиотека **rpf7-ts** для работы с архивами RAGE:MP
 - 🛠️ Собственный **Linux VPS**: деплой, бэкапы, GitHub Actions
 
 ## 🧰 Стек
@@ -28,15 +29,16 @@
 ## 📊 В цифрах
 
 <div align="center">
-  <img src="assets/stats-v2.svg" width="100%" alt="24 репозитория, 7 публичных релизов, 3 сервиса в production, 5 лет на GitHub" />
+  <img src="assets/stats-v3.svg" width="100%" alt="25 репозиториев, 7 публичных релизов, 3 сервиса в production, 5 лет на GitHub" />
 </div>
 
 ## 🚀 Проекты
 
 <p align="center">
-  <a href="https://github.com/fr0z3en/Lumen"><img src="assets/project-lumen-steel.svg" width="32%" alt="Lumen" /></a>
-  <a href="https://github.com/fr0z3en/atelier"><img src="assets/project-atelier-steel.svg" width="32%" alt="Atelier" /></a>
-  <img src="assets/project-private-steel.svg" width="32%" alt="Закрытые проекты" />
+  <a href="https://github.com/fr0z3en/rpf7-ts"><img src="assets/project-rpf7.svg" width="48%" alt="rpf7-ts" /></a>
+  <a href="https://github.com/fr0z3en/Lumen"><img src="assets/project-lumen-steel.svg" width="48%" alt="Lumen" /></a>
+  <a href="https://github.com/fr0z3en/atelier"><img src="assets/project-atelier-steel.svg" width="48%" alt="Atelier" /></a>
+  <img src="assets/project-private-steel.svg" width="48%" alt="Закрытые проекты" />
 </p>
 
 ## 🐍 Змейка ест мои коммиты
